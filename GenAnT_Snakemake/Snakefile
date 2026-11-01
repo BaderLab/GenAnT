@@ -696,7 +696,7 @@ rule split_fasta:
     input:
         config["outDir"]+"/transcript_selection/mikado_prepared.fasta.fai"
     output:
-        expand("{outDir}/transcript_selection/blast/output_{split_id}.fasta", split_id = range(1, 100), outDir=config["outDir"])
+        expand("{outDir}/transcript_selection/blast/output_{split_id}.fasta", split_id = range(1, 101), outDir=config["outDir"])
     threads:
         1
     params:
