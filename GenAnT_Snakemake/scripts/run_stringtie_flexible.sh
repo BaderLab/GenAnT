@@ -76,7 +76,7 @@ if [[ $(ls $outDir/RNAseq_alignment | wc -l) -gt 0 && $(ls $outDir/ISOseq_alignm
 	if [  "$stringtieMerge" = "TRUE"  ]; then
   		echo "Merging RNA-seq derived transcripts with stringtie --merge (conservative)."
 
-  			$externalDir/stringtie/stringtie --merge -o $outDir/stringtie_out/stringtie.merged.gtf $outDir/stringtie_out/*gtf # merge results
+  			$externalDir/stringtie/stringtie --merge -F 0.1 -T 0.1 -o $outDir/stringtie_out/stringtie.merged.gtf $outDir/stringtie_out/*gtf # merge results
 
   	else
   		
@@ -117,7 +117,7 @@ if [[ $(ls $outDir/RNAseq_alignment | wc -l) -gt 0 && $(ls $outDir/ISOseq_alignm
 	if [  "$stringtieMerge" = "TRUE"  ]; then
   		echo "Merging RNA-seq derived transcripts with stringtie --merge (conservative)."
 
-  			$externalDir/stringtie/stringtie --merge -o $outDir/stringtie_out/stringtie.merged.gtf $outDir/stringtie_out/*gtf # merge results
+  			$externalDir/stringtie/stringtie --merge -F 0.1 -T 0.1 -o $outDir/stringtie_out/stringtie.merged.gtf $outDir/stringtie_out/*gtf # merge results
 
   	else
   		
@@ -156,7 +156,7 @@ if [[ $(ls $outDir/RNAseq_alignment | wc -l) -eq 0 && $(ls $outDir/ISOseq_alignm
 		if [  "$stringtieMerge" = "TRUE"  ]; then
   		echo "Merging RNA-seq derived transcripts with stringtie --merge (conservative)."
 
-  			$externalDir/stringtie/stringtie --merge -o $outDir/stringtie_out/stringtie.merged.gtf $outDir/stringtie_out/*gtf # merge results
+  			$externalDir/stringtie/stringtie --merge -F 0.1 -T 0.1 -o $outDir/stringtie_out/stringtie.merged.gtf $outDir/stringtie_out/*gtf # merge results
 
   	else
   		
