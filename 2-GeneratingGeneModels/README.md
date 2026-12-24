@@ -383,10 +383,10 @@ stringtie \
 
 Modern genome annotations usually have a combination of RNA-seq and ISO-seq data, and the tissues will not perfectly overlap betweend datatypes (e.g, you use public RNA-seq or can have more tissues due to cost constraints).
 
-Annotations are greatly improved with RNA-seq from multiple tissues, meaning that you'll probably have multiple StringTie outputs. These outputs are combined with stringtie --merge.
+Annotations are greatly improved with RNA-seq from multiple tissues, meaning that you'll probably have multiple StringTie outputs. These outputs are combined with stringtie --merge. We have set `-F 0.1 -T 0.1` to FRPKM and TPM cutoff of 0.1 as we find that with reasonably deep sequencing (i.e., the 50-100M reccomended in our study), the default FRPKM/TPM cutoff can drop some perfectly good gene models.
 
 ```
-stringtie --merge -o $outDir/stringtie_out/stringtie.merged.gtf $outDir/stringtie_out/*gtf
+stringtie --merge -F 0.1 -T 0.1 -o $outDir/stringtie_out/stringtie.merged.gtf $outDir/stringtie_out/*gtf
 ```
 
 Our script assumes that the RNAseq data lives in $outDir/RNAseq_alignment and the ISOseq data lives in $outDir/ISOseq_alignment, and that experiments of the same tissue have the same bam file name. For example your `kidney` experiments would live in:
